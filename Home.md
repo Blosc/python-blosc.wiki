@@ -65,11 +65,11 @@ Wall time: 0.02 s  # ~ 400x faster than zlib (using 16 threads here)
 # ... that is optimized for compressing binary data ...
 >>> len(zpacked)
 52994692
->>>  len(bytes_array) / float(len(zpacked))
+>>> len(bytes_array) / float(len(zpacked))
 1.5095851486409242   # zlib achieves a 1.5x compression ratio
 >>> len(bpacked)
 8040187
->>>  len(bytes_array) / float(len(bpacked))
+>>> len(bytes_array) / float(len(bpacked))
 9.9500173316864391   # blosc reaches almost a 10x compression ratio
 
 # Blosc is also extremely fast when decompressing
