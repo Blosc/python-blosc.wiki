@@ -60,7 +60,7 @@ Wall time: 7.72 s
 >>> import blosc
 >>> %time bpacked = blosc.compress(bytes_array, typesize=8)
 CPU times: user 0.20 s, sys: 0.03 s, total: 0.23 s
-Wall time: 0.02 s  # ~ 400x faster than zlib (using 16 threads here)
+Wall time: 0.02 s  # ~ 4 GB/s and 400x faster than zlib
 
 # ... that is optimized for compressing binary data ...
 >>> len(zpacked)
@@ -78,7 +78,7 @@ CPU times: user 0.62 s, sys: 0.02 s, total: 0.64 s
 Wall time: 0.64 s
 >>> %time bytes_array2 = blosc.decompress(bpacked)
 CPU times: user 0.15 s, sys: 0.06 s, total: 0.20 s
-Wall time: 0.02 s   # ~ 30x times faster than zlib
+Wall time: 0.02 s   # ~ 4 GB/s and 30x times faster than zlib
 
 # You can pack and unpack NumPy arrays very easily too:
 >>> packed = blosc.pack_array(a)
@@ -87,7 +87,7 @@ Wall time: 0.02 s   # ~ 30x times faster than zlib
 True
 ```
 
-[using a machine with 8 physical cores and the IPython shell for the
+[using a machine with 8 physical cores with hyperthreading and the IPython shell for the
 `%time` magic command]
 
 ## Documentation
