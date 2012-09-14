@@ -17,7 +17,7 @@ $ pip install blosc
 
 or, if you prefer compiling the sources yourself, read on.
 
-## Building
+## Building from sources
 
 Assuming that you have a C compiler installed, do:
 
@@ -27,7 +27,7 @@ $ python setup.py build_ext --inplace
 
 This package supports Python 2.6, 2.7 and 3.1 or higher versions.
 
-## Testing
+## Testing from sources
 
 After compiling, you can quickly check that the package is sane by running:
 
@@ -37,7 +37,7 @@ $ export PYTHONPATH=.  (not needed on Win)
 $ python blosc/toplevel.py  (add -v for verbose mode)
 ```
 
-## Installing
+## Installing from sources
 
 Install it as a typical Python package:
 
@@ -47,7 +47,7 @@ $ python setup.py install
 
 # Some basic benchmarks
 
-[Figures below obtained using a VM with 2 cores on top of a Intel(R) Core(TM) i7-3930K CPU @ 3.20GHz]
+[Figures below obtained using a VM with only 2 cores on top of a Intel(R) Core(TM) i7-3930K CPU @ 3.20GHz]
 
 ```python
 # Let's create a NumPy array with 80 MB full of data
@@ -59,11 +59,14 @@ $ python setup.py install
 >>> import zlib
 >>> %time zpacked = zlib.compress(bytes_array)
 CPU times: user 4.03 s, sys: 0.03 s, total: 4.06 s
-Wall time: 4.08 s
+Wall time: 4.08 s   # ~ 20 MB/s
 >>> import blosc
 >>> %time bpacked = blosc.compress(bytes_array, typesize=8)
 CPU times: user 0.10 s, sys: 0.00 s, total: 0.11 s
-Wall time: 0.05 s  # ~ 1.6 GB/s and 80x faster than zlib
+Wall time: 0.05 s   # ~ 1.6 GB/s and 80x faster than zlib
+>>> time acp = a.copy()   # a copy of the actual data (using memcpy() behing the scenes)
+CPU times: user 0.03 s, sys: 0.01 s, total: 0.04 s
+Wall time: 0.04 s   # ~ 2 GB/s, just a 25% faster than Blosc
 
 # ... that is optimized for compressing binary data ...
 >>> len(zpacked)
@@ -78,7 +81,7 @@ Wall time: 0.05 s  # ~ 1.6 GB/s and 80x faster than zlib
 # Blosc is also extremely fast when decompressing
 >>> %time bytes_array2 = zlib.decompress(zpacked)
 CPU times: user 0.28 s, sys: 0.02 s, total: 0.30 s
-Wall time: 0.31 s
+Wall time: 0.31 s   # ~ 260 MB/s
 >>> %time bytes_array2 = blosc.decompress(bpacked)
 CPU times: user 0.07 s, sys: 0.02 s, total: 0.09 s
 Wall time: 0.05 s   # ~ 1.6 GB/s and 6x times faster than zlib
@@ -90,7 +93,7 @@ Wall time: 0.05 s   # ~ 1.6 GB/s and 6x times faster than zlib
 True
 ```
 
-## Documentation
+# Documentation
 
 Please refer to docstrings.  Start by the main package:
 
@@ -101,7 +104,7 @@ Please refer to docstrings.  Start by the main package:
 
 and ask for more docstrings in the referenced functions.
 
-## Mailing list
+# Mailing list
 
 There is an official mailing list for Blosc at:
 
