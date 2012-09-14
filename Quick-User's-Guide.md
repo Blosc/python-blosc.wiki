@@ -2,16 +2,20 @@
 
 ## What it is
 
-Blosc ([[http://blosc.pytables.org]]) is a high performance compressor
-optimized for binary data.  It has been designed to transmit data to
-the processor cache faster than the traditional, non-compressed,
-direct memory fetch approach via a memcpy() OS call.
-
-Blosc works well for compressing numerical arrays that contains data
-with relatively low entropy, like sparse data, time series, grids with
-regular-spaced values, etc.
+Blosc ([[http://blosc.pytables.org]]) is a high performance compressor optimized for binary data.  It has been designed to transmit data to the processor cache faster than the traditional, non-compressed, direct memory fetch approach via a memcpy() OS call.  Blosc works well for compressing numerical arrays that contains data
+with relatively low entropy, like sparse data, time series, grids with regular-spaced values, etc.
 
 `python-blosc` is a Python package that wraps it.
+
+## Easy install
+
+You can use the PyPI repository with the `pip` command line utility:
+
+```sh
+$ pip install blosc
+```
+
+or, if you prefer compiling the sources yourself, read on.
 
 ## Building
 
@@ -25,8 +29,7 @@ This package supports Python 2.6, 2.7 and 3.1 or higher versions.
 
 ## Testing
 
-After compiling, you can quickly check that the package is sane by
-running:
+After compiling, you can quickly check that the package is sane by running:
 
 ```sh
 $ PYTHONPATH=.   (or "set PYTHONPATH=." on Win)
@@ -42,9 +45,9 @@ Install it as a typical Python package:
 $ python setup.py install
 ```
 
-## Usage
+# Some basic benchmarks
 
-Some basic examples:
+[Figures below obtained using a VM with 2 cores on top of a Intel(R) Core(TM) i7-3930K CPU @ 3.20GHz]
 
 ```python
 # Let's create a NumPy array with 80 MB full of data
@@ -55,12 +58,12 @@ Some basic examples:
 # Blosc as a very fast compressor
 >>> import zlib
 >>> %time zpacked = zlib.compress(bytes_array)
-CPU times: user 7.66 s, sys: 0.04 s, total: 7.70 s
-Wall time: 7.72 s
+CPU times: user 4.03 s, sys: 0.03 s, total: 4.06 s
+Wall time: 4.08 s
 >>> import blosc
 >>> %time bpacked = blosc.compress(bytes_array, typesize=8)
-CPU times: user 0.20 s, sys: 0.03 s, total: 0.23 s
-Wall time: 0.02 s  # ~ 4 GB/s and 400x faster than zlib
+CPU times: user 0.10 s, sys: 0.00 s, total: 0.11 s
+Wall time: 0.05 s  # ~ 1.6 GB/s and 80x faster than zlib
 
 # ... that is optimized for compressing binary data ...
 >>> len(zpacked)
@@ -68,17 +71,17 @@ Wall time: 0.02 s  # ~ 4 GB/s and 400x faster than zlib
 >>> len(bytes_array) / float(len(zpacked))
 1.5095851486409242   # zlib achieves a 1.5x compression ratio
 >>> len(bpacked)
-8040187
+7641156
 >>> len(bytes_array) / float(len(bpacked))
-9.9500173316864391   # blosc reaches almost a 10x compression ratio
+10.469620041784253   # blosc reaches more than 10x compression ratio
 
 # Blosc is also extremely fast when decompressing
 >>> %time bytes_array2 = zlib.decompress(zpacked)
-CPU times: user 0.62 s, sys: 0.02 s, total: 0.64 s
-Wall time: 0.64 s
+CPU times: user 0.28 s, sys: 0.02 s, total: 0.30 s
+Wall time: 0.31 s
 >>> %time bytes_array2 = blosc.decompress(bpacked)
-CPU times: user 0.15 s, sys: 0.06 s, total: 0.20 s
-Wall time: 0.02 s   # ~ 4 GB/s and 30x times faster than zlib
+CPU times: user 0.07 s, sys: 0.02 s, total: 0.09 s
+Wall time: 0.05 s   # ~ 1.6 GB/s and 6x times faster than zlib
 
 # You can pack and unpack NumPy arrays very easily too:
 >>> packed = blosc.pack_array(a)
@@ -86,9 +89,6 @@ Wall time: 0.02 s   # ~ 4 GB/s and 30x times faster than zlib
 >>> np.alltrue(a == a2)
 True
 ```
-
-[using a machine with 8 physical cores with hyperthreading and the IPython shell for the
-`%time` magic command]
 
 ## Documentation
 
@@ -108,5 +108,4 @@ There is an official mailing list for Blosc at:
 [[http://groups.google.es/group/blosc]]
 
 
-That's it!  Good luck, and let us know of any bugs, suggestions,
-gripes, kudos, etc. you may have.
+That's it!  Let us know of any bugs, suggestions, gripes, kudos, etc. you may have.
