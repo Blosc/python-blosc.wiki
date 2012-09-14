@@ -1,5 +1,6 @@
+# Release notes
 
-# Changes from 1.0.3 to 1.0.4
+## Changes from 1.0.3 to 1.0.4
 
 - Optimized the amount of data copied during compression (using
   _PyBytes_Resize() now instead of old PyBytes_FromStringAndSize()).
@@ -8,7 +9,7 @@
   highly compressible chunks up to 7x for mostly uncompressible data.
   Thanks to Valentin Haenel for this nice contribution.
 
-# Changes from 1.0.2 to 1.0.3
+## Changes from 1.0.2 to 1.0.3
 
 - Updated to Blosc 1.1.3.  Much improved compression ratio when using
   large blocks (> 64 KB) and high compression levels (> 6) under some
@@ -17,13 +18,13 @@
 - The number of cores on Windows are detected now correctly.  Thanks to
   Han Genuit for noticing that and suggesting a patch.
 
-# Changes from 1.0.1 to 1.0.2
+## Changes from 1.0.1 to 1.0.2
 
 - Updated to Blosc 1.1.2.  Fixes some bugs when dealing with very small
   buffers (typically smaller than specified typesizes).  Closes #1.
 
 
-# Release 1.0.1
+## Release 1.0.1
 
 - First public release.
 
