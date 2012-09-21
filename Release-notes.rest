@@ -5,8 +5,8 @@ Release notes for python-blosc
 Changes from 1.0.5 to 1.0.6
 ===========================
 
-- Fix compile error with msvc compilers.  Thanks to Christoph Gohlke.
-
+- Updated to use Blosc 1.1.5 (fix compile error with MSVC compilers).
+  Thanks to Christoph Gohlke.
 
 Changes from 1.0.4 to 1.0.5
 ===========================
@@ -53,4 +53,3 @@ Changes from 1.0.1 to 1.0.2
 =====
 
 - First public release.
-
