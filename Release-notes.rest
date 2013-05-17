@@ -2,6 +2,28 @@
 Release notes for python-blosc
 ===============================
 
+Changes from 1.0.6 to 1.1
+=========================
+
+- Added new `compress_ptr` and `decompress_ptr` functions that allows to
+  compress and decompress from/to a data pointer.  These are low level
+  calls and user must make sure that the pointer data area is safe.
+
+- Since Blosc (the C library) already supports to be installed as an
+  standalone library (via cmake), it is also possible to link
+  python-blosc against a system Blosc library.
+
+- The Python calls to Blosc are now thread-safe (another consequence of
+  recent Blosc library supporting this at C level).
+
+- Many checks on types and ranges of values have been added.  Most of
+  the calls will now complain when passed the wrong values.
+
+- Docstrings are much improved. Also, Sphinx-based docs are available
+  now.
+
+Many thanks to Valentin Hänel for his excellent work on this release.
+
 Changes from 1.0.5 to 1.0.6
 ===========================
 
