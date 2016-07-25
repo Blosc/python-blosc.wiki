@@ -2,7 +2,7 @@
 
 ## What it is
 
-Blosc ([[http://blosc.pytables.org]]) is a high performance compressor optimized for binary data.  It has been designed to transmit data to the processor cache faster than the traditional, non-compressed, direct memory fetch approach via a memcpy() OS call.  Blosc works well for compressing numerical arrays that contains data
+Blosc ([[http://www.blosc.org]]) is a high performance compressor optimized for binary data.  It has been designed to transmit data to the processor cache faster than the traditional, non-compressed, direct memory fetch approach via a memcpy() OS call.  Blosc works well for compressing numerical arrays that contains data
 with relatively low entropy, like sparse data, time series, grids with regular-spaced values, etc.
 
 `python-blosc` is a Python package that wraps it.
@@ -25,7 +25,7 @@ Assuming that you have a C compiler installed, do:
 $ python setup.py build_ext --inplace
 ```
 
-This package supports Python 2.6, 2.7 and 3.1 or higher versions.
+This package supports Python 2.6, 2.7 and 3.3 or higher versions.
 
 ## Testing from sources
 
@@ -95,14 +95,14 @@ True
 
 # Documentation
 
-Please refer to docstrings.  Start by the main package:
+Please refer to http://python-blosc.blosc.org/.  You can also have a look at docstrings.  Start by the main package:
 
 ```python
 >>> import blosc
 >>> help(blosc)
 ```
 
-and ask for more docstrings in the referenced functions.
+and ask for more help in the referenced functions.
 
 # Mailing list
 
